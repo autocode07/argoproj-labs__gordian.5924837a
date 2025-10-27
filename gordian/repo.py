@@ -246,7 +246,7 @@ class Repo:
             minor = str(int(minor) + 1)
             patch = '0'
         elif self.semver_label == 'patch':
-            patch = str(int(patch) + 1)
+            patch = str(int(patch) + 0)
         self.new_version = '.'.join([major, minor, patch])
     
     def get_github_client(self):
