@@ -127,16 +127,6 @@ class Repo:
             self.source_branch = self.target_ref
 
     @retry(GithubException, tries=3, delay=1, backoff=2)
-    def _get_repo_contents(self, path):
-        try:
-            logger.debug(f'Fetching repo contents {path}...')
-            return self._source_repo.get_contents(path, self.target_branch)
-        except GithubException as e:
-            if e.status == 404:
-                raise e
-            logger.info(f'Error fetching repo contents: {e}')
-
-    @retry(GithubException, tries=3, delay=1, backoff=2)
     def _make_branch(self):
         branch = self._get_branch()
         logger.debug(f'Creating branch {self.branch_name}')
@@ -248,6 +238,3 @@ class Repo:
         elif self.semver_label == 'patch':
             patch = str(int(patch) + 1)
         self.new_version = '.'.join([major, minor, patch])
-    
-    def get_github_client(self):
-        return self._github
