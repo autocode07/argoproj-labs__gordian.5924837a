@@ -148,7 +148,7 @@ class Repo:
         self.branch_exists = True
 
     def _get_branch(self):
-        logger.debug(f'Fetching branch {self.target_branch}...')
+        """TODO: Implement this function"""
         return self._source_repo.get_branch(self.target_branch)
 
     def bump_version(self, dry_run=False):
