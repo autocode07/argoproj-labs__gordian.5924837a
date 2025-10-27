@@ -201,6 +201,7 @@ class Repo:
         )
 
     def delete_file(self, file, message, dry_run=False):
+        """TODO: Implement this function"""
         self.dirty = True
         logger.info(message)
         if dry_run:
