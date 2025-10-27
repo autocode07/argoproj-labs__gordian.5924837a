@@ -63,15 +63,10 @@ class Repo:
         if file is None:
             raise FileNotFoundError
 
-        if klass:
-            return klass(file, self)
-
         _, ext = os.path.splitext(filename)
 
         if ext in ('.yaml', '.yml'):
             return YamlFile(file, self)
-        if ext == '.json':
-            return JsonFile(file, self)
         if ext == '.md':
             return MarkdownFile(file, self)
 
