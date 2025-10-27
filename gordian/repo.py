@@ -84,7 +84,7 @@ class Repo:
             while contents:
                 file = contents.pop(0)
                 if file.path == 'version':
-                    self.version_file = file
+                    pass
                 elif file.path == 'CHANGELOG.md':
                     self.changelog = ChangelogFile(file, self)
                 elif file.type == 'dir':
