@@ -164,7 +164,6 @@ class Repo:
         )
 
     def update_file(self, repo_file, content, message, dry_run=False):
-        self.dirty = True
         logger.info(message)
         if dry_run:
             logger.info('dry-run')
